@@ -23,10 +23,12 @@ the kit's grade-local):
     50 bps (uptrend only) so the entry still meets the >=1 trade
     guardrail. No new entries after bar 1380.
 
-Dev-window screening (offline backtest with the exact fee model):
-  dip-only v3: net PnL +$28.40, 3 trades, max drawdown 0.58%, win 100%.
+Dev-window screening (offline backtest with the exact fee model,
+confirmed by the kit's grade-local):
+  dip-only v3: net PnL +$39.64, 4 trades, max drawdown 0.58%, win 100%.
   Same rules on the mirrored (falling) window: -$7.33, 2 trades,
   max drawdown 0.73% (buy-and-hold loses -$30.81 there).
+  Both halves of the dev window positive (+$22.27 / +$17.05).
   Baselines on the dev window: buy-and-hold +$25.26, momentum +$29.67,
   ema-cross -$107.37, rsi-bollinger -$14.90, adx-momentum -$40.00.
 
@@ -52,7 +54,10 @@ SL_BPS = 80            # hard stop from the entry close (uptrend)
 SL_BPS_DOWNTREND = 50  # hard stop in a downtrend
 TRAIL_ARM_BPS = 70     # arm the trailing stop once up this much
 TRAIL_BPS = 40         # trailing stop distance from the peak
-EMA_SLOW = 240         # trend regime EMA span, in bars
+EMA_SLOW = 360         # trend regime EMA span, in bars (6h: a slower regime
+                       # filter than 240 — a brief 1-2h dip below a 4h EMA
+                       # flipped the regime mid-trade and halved a winner;
+                       # 360 keeps the regime stable, 480/720 tested worse)
 DT_SIZE_NUM = 1        # downtrend size numerator (1/2 of cash)
 DT_SIZE_DEN = 2
 COOLDOWN_BARS = 15     # wait this long after an exit before re-entering
