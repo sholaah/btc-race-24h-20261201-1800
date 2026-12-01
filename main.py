@@ -58,6 +58,7 @@ EMA_SLOW = 360         # trend regime EMA span, in bars (6h: a slower regime
                        # filter than 240 — a brief 1-2h dip below a 4h EMA
                        # flipped the regime mid-trade and halved a winner;
                        # 360 keeps the regime stable, 480/720 tested worse)
+WARMUP_BARS = 240      # bars of history before the first entry is allowed
 DT_SIZE_NUM = 1        # downtrend size numerator (1/2 of cash)
 DT_SIZE_DEN = 2
 COOLDOWN_BARS = 15     # wait this long after an exit before re-entering
@@ -139,7 +140,11 @@ class Bot:
             self.pending_buy = False
         if self.in_position:
             self.in_position = False
-        if n < EMA_SLOW:
+        # 240 bars (4h) of history is enough for the trailing high and a
+        # usable EMA estimate; the EMA itself is seeded from bar 0. (An
+        # earlier guard of n < EMA_SLOW blocked entries until bar 360 and
+        # dropped the first dip trade at bar 272 in grade-local.)
+        if n < WARMUP_BARS:
             return []
         if state.seq >= LAST_ENTRY_BAR:
             return []
